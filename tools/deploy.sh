@@ -7,7 +7,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 REMOTE=vps115
 TARGET=/var/www/zhangsan-site/
-RSYNC_OPTS=(-az --delete --info=progress2)
+RSYNC_OPTS=(-avz --delete)
 if [[ "${1:-}" == "--dry-run" ]]; then RSYNC_OPTS+=(--dry-run); fi
 
 echo "→ 同步文件到 $REMOTE:$TARGET"
