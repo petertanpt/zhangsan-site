@@ -116,18 +116,19 @@ zhangsan-site/
 
 ### A. 当前演示环境（自有服务器，已上线）
 
-站点是纯静态文件，放在服务器的 nginx 目录即可：
+站点是纯静态文件，改完后一条命令发布：
 
 ```bash
-rsync -av --delete ./ user@server:/var/www/zhangsan-site/ --exclude .git
+./tools/deploy.sh            # 同步 + 修权限 + 重载 nginx + 验证
+./tools/deploy.sh --dry-run  # 先看会改动什么
 ```
 
 nginx 配置要点：`root /var/www/zhangsan-site; index index.html; charset utf-8; gzip on;`（参考服务器上 `/etc/nginx/sites-enabled/` 里同类静态站配置）。
 
 ### B. GitHub Pages（免费备用地址，已开通）
 
-仓库 `main` 分支已开启 Pages，备用地址：`https://petertanpt.github.io/zhangsan-site/`（免费、无需域名，国内访问偶尔会慢）。
-改完代码 `git push` 后会自动重新发布，通常 1 分钟内生效。
+仓库 `main` 分支已开启 Pages，备用地址：`https://petertanpt.github.io/zhangsan-site/`（免费、无需域名；首次构建由 GitHub 排队，可能延后生效，国内访问偶尔会慢）。
+改完代码 `git push` 后会自动重新发布。**以自有服务器地址为准**，Pages 只作为备份。
 
 ### C. 以后买域名
 
