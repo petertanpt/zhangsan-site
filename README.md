@@ -124,10 +124,10 @@ rsync -av --delete ./ user@server:/var/www/zhangsan-site/ --exclude .git
 
 nginx 配置要点：`root /var/www/zhangsan-site; index index.html; charset utf-8; gzip on;`（参考服务器上 `/etc/nginx/sites-enabled/` 里同类静态站配置）。
 
-### B. GitHub Pages（免费备用地址）
+### B. GitHub Pages（免费备用地址，已开通）
 
-仓库已推到 GitHub，若开通 Pages（Settings → Pages → Source: main / root），会自动得到
-`https://petertanpt.github.io/zhangsan-site/`，同样免费、无需域名。
+仓库 `main` 分支已开启 Pages，备用地址：`https://petertanpt.github.io/zhangsan-site/`（免费、无需域名，国内访问偶尔会慢）。
+改完代码 `git push` 后会自动重新发布，通常 1 分钟内生效。
 
 ### C. 以后买域名
 
