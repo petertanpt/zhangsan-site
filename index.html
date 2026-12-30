@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- ===== SEO：标题与描述（改这里即可） ===== -->
+<title>张三 · 个人主页｜AI 探索与合作交流</title>
+<meta name="description" content="张三的个人主页：关于我、AI 学习与探索记录、可以开展的合作方向，以及联系方式。">
+<meta name="keywords" content="张三,个人主页,个人网站,AI 应用,AI 学习,合作交流">
+<meta name="author" content="张三">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://zhangsan.69-62-108-115.sslip.io/">
+<link rel="alternate" hreflang="zh-CN" href="https://zhangsan.69-62-108-115.sslip.io/">
+<link rel="alternate" hreflang="en" href="https://zhangsan.69-62-108-115.sslip.io/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://zhangsan.69-62-108-115.sslip.io/">
+
+<!-- 社交分享卡片 -->
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="张三 · 个人主页">
+<meta property="og:title" content="张三 · 个人主页">
+<meta property="og:description" content="关于我、AI 学习与探索记录、可以开展的合作方向，以及联系方式。">
+<meta property="og:url" content="https://zhangsan.69-62-108-115.sslip.io/">
+<meta property="og:image" content="https://zhangsan.69-62-108-115.sslip.io/assets/og-cover.png">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="张三 · 个人主页">
+<meta name="twitter:description" content="关于我、AI 学习与探索记录、可以开展的合作方向。">
+<meta name="twitter:image" content="https://zhangsan.69-62-108-115.sslip.io/assets/og-cover.png">
+
+<meta name="theme-color" content="#F7F5F0">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+<!-- 结构化数据：帮助搜索引擎理解“这是一个人的主页” -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "张三",
+  "alternateName": "Zhang San",
+  "url": "https://zhangsan.69-62-108-115.sslip.io/",
+  "description": "张三的个人主页，记录个人经历、AI 学习与探索，以及可以开展的合作方向。",
+  "knowsAbout": ["人工智能应用", "AI 工具使用", "个人成长"]
+}
+</script>
+
+<style>
+/* ===== 1. 基础变量（配色、圆角、宽度，想整体换风格改这里） ===== */
+:root{
+  --bg:#F7F5F0;            /* 米白底色 */
+  --paper:#FFFFFF;
+  --ink:#34313D;           /* 正文深灰 */
+  --ink-2:#6E6877;         /* 次要文字 */
+  --ink-3:#9A93A3;         /* 辅助说明 */
+  --head:#2C3660;          /* 标题深蓝 */
+  --accent:#FF5A1F;        /* 暖橙主色 */
+  --accent-2:#E91E63;      /* 玫瑰辅助色 */
+  --violet:#7B1FA2;
+  --sun:#F5B400;
+  --leaf:#2BAD6E;
+  --blue:#4A63FF;
+  --line:rgba(52,49,61,.10);
+  --radius:20px;
+  --maxw:1080px;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif CJK SC","STSong",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;
+}
+
+/* ===== 2. 全局样式 ===== */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-size:16.5px;line-height:1.78;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+::selection{background:rgba(255,90,31,.18)}
+
+/* ===== 3. 顶部导航 ===== */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(247,245,240,.86);
+  backdrop-filter:saturate(180%) blur(14px);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{
+  font-family:var(--serif);font-size:21px;letter-spacing:.06em;
+  color:var(--head);text-decoration:none;display:flex;align-items:center;gap:9px;
+}
+.brand i{
+  width:9px;height:9px;border-radius:50%;
+  background:linear-gradient(140deg,var(--accent),var(--accent-2));display:block;
+}
+.nav{display:flex;gap:30px}
+.nav a{
+  position:relative;font-size:15px;color:var(--ink-2);text-decoration:none;padding:5px 0;
+  transition:color .2s;
+}
+.nav a::after{
+  content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  border-radius:2px;transition:width .25s;
+}
+.nav a:hover,.nav a.active{color:var(--head)}
+.nav a:hover::after,.nav a.active::after{width:100%}
+.header-right{display:flex;align-items:center;gap:10px}
+.lang-btn,.menu-btn{
+  font-family:var(--sans);font-size:13px;letter-spacing:.06em;
+  background:rgba(255,255,255,.8);border:1px solid var(--line);color:var(--head);
+  border-radius:999px;padding:7px 14px;cursor:pointer;transition:.2s;
+  display:inline-flex;align-items:center;justify-content:center;min-height:34px;
+}
+.lang-btn:hover,.menu-btn:hover{border-color:rgba(255,90,31,.45);color:var(--accent)}
+.menu-btn{display:none;font-size:16px;padding:6px 12px}
+
+/* ===== 4. 首屏 ===== */
+.hero{padding:76px 0 44px;position:relative;overflow:hidden}
+.hero::before,.hero::after{
+  content:"";position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;z-index:0;
+}
+.hero::before{width:520px;height:520px;right:-140px;top:-160px;background:rgba(255,110,60,.16)}
+.hero::after{width:420px;height:420px;left:-160px;bottom:-200px;background:rgba(123,31,162,.12)}
+.hero-grid{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center;
+}
+.eyebrow{
+  font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;margin:0 0 14px;
+}
+.hero h1{
+  font-family:var(--serif);margin:0 0 6px;
+  font-size:clamp(46px,7.4vw,72px);line-height:1.12;color:var(--head);letter-spacing:.04em;
+}
+.hero .sub{
+  font-size:14px;letter-spacing:.16em;color:var(--ink-3);margin:0 0 22px;text-transform:uppercase;
+}
+.hero .lead{font-size:clamp(16.5px,1.9vw,18.5px);color:#4A4552;margin:0 0 14px;max-width:34em}
+.hero .lead-2{font-size:15.5px;color:var(--ink-2);margin:0 0 28px;max-width:32em}
+.actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+  padding:13px 26px;border-radius:999px;font-size:15px;transition:.25s;border:1px solid transparent;
+}
+.btn-primary{
+  background:linear-gradient(120deg,var(--accent),var(--accent-2));color:#fff;
+  box-shadow:0 10px 24px rgba(233,30,99,.20);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(233,30,99,.26)}
+.btn-ghost{background:rgba(255,255,255,.72);border-color:var(--line);color:var(--head)}
+.btn-ghost:hover{border-color:rgba(255,90,31,.45);color:var(--accent);background:#fff}
+.hero-tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.hero-tags span{
+  font-size:13px;color:var(--ink-2);background:rgba(255,255,255,.75);
+  border:1px solid var(--line);border-radius:999px;padding:6px 14px;
+}
+
+/* 形象照占位卡：拿到真实照片后，用 <img> 替换 .portrait 内部内容即可 */
+.portrait{
+  position:relative;aspect-ratio:4/5;border-radius:26px;overflow:hidden;
+  background:linear-gradient(158deg,#FFC9AE 0%,#FF7A45 36%,#E8506F 68%,#8A3AC0 100%);
+  box-shadow:0 26px 60px rgba(120,60,120,.22);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  isolation:isolate;
+}
+.portrait::before{
+  content:"";position:absolute;inset:-30% -10% auto auto;width:70%;height:70%;
+  background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.55),transparent 65%);
+  z-index:-1;
+}
+.portrait::after{
+  content:"";position:absolute;inset:auto -25% -35% auto;width:75%;height:75%;
+  border:1px solid rgba(255,255,255,.35);border-radius:50%;z-index:-1;
+}
+.portrait .mono{
+  font-family:var(--serif);font-size:clamp(96px,15vw,158px);line-height:1;
+  color:rgba(255,255,255,.95);text-shadow:0 14px 34px rgba(90,30,90,.25);margin-bottom:6px;
+}
+.portrait .mono-sub{
+  font-size:12px;letter-spacing:.3em;color:rgba(255,255,255,.9);text-transform:uppercase;
+}
+.portrait .cap{
+  position:absolute;left:16px;bottom:16px;
+  font-size:12px;color:#fff;background:rgba(255,255,255,.22);
+  border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:5px 12px;
+  backdrop-filter:blur(6px);
+}
+
+/* ===== 5. 通用区块 ===== */
+section{padding:74px 0}
+.section-head{margin-bottom:34px;max-width:44em}
+h2{
+  font-family:var(--serif);font-size:clamp(25px,3.2vw,33px);line-height:1.3;
+  color:var(--head);margin:8px 0 0;letter-spacing:.01em;
+}
+h3{font-size:17px;margin:0 0 6px;color:var(--head);font-weight:600}
+p{margin:0 0 14px}
+.lead{color:var(--ink-2);font-size:16.5px}
+.muted{color:var(--ink-3);font-size:13.5px}
+.note{
+  font-size:13px;color:var(--ink-3);border-left:2px solid #E6E0D6;
+  padding:2px 0 2px 12px;margin:0 0 24px;
+}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px;box-shadow:0 12px 30px rgba(52,49,61,.045);
+  transition:transform .3s,box-shadow .3s,border-color .3s;
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(52,49,61,.08);border-color:rgba(255,90,31,.22)}
+.card p:last-child{margin-bottom:0}
+
+/* 时间线 */
+.tl{position:relative;margin-top:8px;padding-left:28px}
+.tl::before{content:"";position:absolute;left:5px;top:8px;bottom:12px;width:1px;background:#E3DCD2}
+.tl-item{position:relative;padding-bottom:26px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{
+  content:"";position:absolute;left:-28px;top:9px;width:11px;height:11px;border-radius:50%;
+  background:var(--paper);border:2px solid var(--accent);
+}
+.tl-item:nth-child(2)::before{border-color:var(--accent-2)}
+.tl-item:nth-child(3)::before{border-color:var(--violet)}
+.tl-item:nth-child(4)::before{border-color:var(--leaf)}
+.tl-when{font-size:13px;letter-spacing:.1em;color:var(--ink-3);margin:0 0 2px}
+.tl-item h3{margin-bottom:4px}
+.tl-item p{margin:0;color:var(--ink-2);font-size:15.5px}
+
+/* 兴趣标签 */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.chip{
+  font-size:14px;color:var(--ink);background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:8px 16px;
+}
+
+/* 图标圆 */
+.icon{
+  width:42px;height:42px;border-radius:13px;display:grid;place-items:center;margin-bottom:14px;
+  background:rgba(255,90,31,.10);color:var(--accent);
+}
+.icon.rose{background:rgba(233,30,99,.10);color:var(--accent-2)}
+.icon.violet{background:rgba(123,31,162,.10);color:var(--violet)}
+.icon.leaf{background:rgba(43,173,110,.12);color:var(--leaf)}
+.icon.sun{background:rgba(245,180,0,.14);color:#C88F00}
+.icon svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* 引言块 */
+.quote{
+  margin:0;padding:26px 30px;border-radius:var(--radius);
+  background:linear-gradient(120deg,rgba(255,90,31,.08),rgba(123,31,162,.08));
+  border:1px solid rgba(255,90,31,.14);
+  font-family:var(--serif);font-size:19px;line-height:1.72;color:#453F52;
+}
+
+/* ===== 6. 联系区 ===== */
+.contact-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:24px;align-items:start}
+.info-list{display:flex;flex-direction:column;gap:14px}
+.info-row{
+  display:flex;gap:14px;align-items:flex-start;background:var(--paper);
+  border:1px solid var(--line);border-radius:16px;padding:18px 20px;
+}
+.info-row .k{font-size:13px;color:var(--ink-3);letter-spacing:.08em;margin:0 0 2px}
+.info-row .v{font-size:16px;color:var(--head);word-break:break-all;margin:0}
+.qr{
+  margin-top:16px;display:flex;gap:16px;align-items:center;
+  background:rgba(255,255,255,.6);border:1px dashed #DCD5CB;border-radius:16px;padding:16px;
+}
+.qr-box{
+  width:104px;height:104px;flex:0 0 auto;border-radius:12px;display:grid;place-items:center;
+  background:#fff;border:1px dashed #DFD8CE;color:var(--ink-3);font-size:12px;text-align:center;line-height:1.5;padding:6px;
+}
+
+/* 表单 */
+form{display:block}
+.field{margin-bottom:16px}
+.field:last-of-type{margin-bottom:20px}
+label{display:block;font-size:13px;color:var(--ink-2);margin-bottom:7px;letter-spacing:.02em}
+input,textarea{
+  width:100%;font-family:var(--sans);font-size:15px;color:var(--ink);
+  padding:12px 15px;border:1px solid var(--line);border-radius:12px;background:#FCFBF8;
+  transition:border-color .2s,box-shadow .2s;outline:none;
+}
+textarea{min-height:104px;resize:vertical;line-height:1.7}
+input:focus,textarea:focus{border-color:rgba(255,90,31,.55);box-shadow:0 0 0 3px rgba(255,90,31,.12);background:#fff}
+.form-hint{font-size:12.5px;color:var(--ink-3);margin:12px 0 0}
+button[type=submit]{
+  font-family:var(--sans);font-size:15px;color:#fff;border:none;cursor:pointer;
+  padding:13px 28px;border-radius:999px;background:linear-gradient(120deg,var(--accent),var(--accent-2));
+  box-shadow:0 10px 24px rgba(233,30,99,.18);transition:.25s;
+}
+button[type=submit]:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(233,30,99,.24)}
+
+/* ===== 7. 页脚 ===== */
+.site-footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
+.footer-inner{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--ink-3)}
+.footer-inner a{color:var(--ink-2);text-decoration:none}
+.footer-inner a:hover{color:var(--accent)}
+
+/* ===== 8. 入场动画（不想要可以删掉这段） ===== */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .card:hover,.btn:hover,button[type=submit]:hover{transform:none}
+}
+
+/* ===== 9. 手机适配 ===== */
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .portrait{max-width:330px;margin:0 auto;width:100%}
+  .header-inner{height:60px}
+  .menu-btn{display:inline-flex}
+  .nav{
+    position:absolute;top:60px;left:0;right:0;display:none;flex-direction:column;gap:0;
+    background:rgba(247,245,240,.98);border-bottom:1px solid var(--line);
+    padding:6px 24px 14px;
+  }
+  .nav.open{display:flex}
+  .nav a{padding:13px 0;font-size:16px;border-bottom:1px dashed rgba(52,49,61,.07)}
+  .nav a:last-child{border-bottom:none}
+  .nav a::after{display:none}
+  section{padding:54px 0}
+  .grid-2,.grid-3,.contact-grid{grid-template-columns:1fr}
+  .hero{padding:44px 0 34px}
+  .hero::before{width:320px;height:320px;right:-130px;top:-130px}
+  .hero::after{width:280px;height:280px;left:-130px;bottom:-150px}
+  .hero .lead,.hero .lead-2{font-size:16px}
+  .actions .btn{flex:1 1 auto;justify-content:center}
+  .quote{font-size:17px;padding:22px}
+}
+@media (max-width:420px){
+  .wrap{padding:0 18px}
+  .card{padding:22px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== 顶部导航 ===================== -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#home" aria-label="回到首页"><i aria-hidden="true"></i><span data-en="Zhang San">张三</span></a>
+    <nav class="nav" id="nav" aria-label="主导航">
+      <a href="#about" data-en="About">关于我</a>
+      <a href="#ai" data-en="AI Journey">AI 探索</a>
+      <a href="#work" data-en="Work Together">合作交流</a>
+      <a href="#contact" data-en="Contact">联系我</a>
+    </nav>
+    <div class="header-right">
+      <button class="lang-btn" id="langBtn" type="button" aria-label="切换中英文">EN</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="展开菜单" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ===================== 首页 ===================== -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow" data-en="Personal Site · Exploring AI">个人主页 · 正在探索 AI</p>
+      <h1 data-en="Zhang San">张三</h1>
+      <p class="sub" data-en="Welcome to my personal site">个人主页 · 欢迎你</p>
+      <p class="lead" data-en="Hello, I'm Zhang San. Welcome here—this is where I keep my story, my interests, and the small steps I'm taking on this new AI road.">你好，我是张三。欢迎来到这里。这里记录我的经历、我的兴趣，以及我在 AI 这条新路上走过的一点点。</p>
+      <p class="lead-2" data-en="I'd also love to meet interesting people and be part of things that are worth doing.">也很期待，和一些有意思的人、有意思的事，产生真实的连接。</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#about" data-en="Get to know me">先认识我</a>
+        <a class="btn btn-ghost" href="#work" data-en="Let's talk">聊聊合作</a>
+      </div>
+      <div class="hero-tags">
+        <span data-en="AI in practice">AI 应用探索</span>
+        <span data-en="Learning log">学习记录</span>
+        <span data-en="Open to collaboration">开放合作</span>
+      </div>
+    </div>
+
+    <!-- 形象照占位：拿到本人照片后，把下面 .portrait 里的内容换成 <img src="assets/portrait.jpg" alt="张三"> 即可 -->
+    <div class="portrait" role="img" aria-label="个人形象照占位">
+      <div class="mono">张</div>
+      <div class="mono-sub" data-en="Photo placeholder">形象照占位</div>
+      <div class="cap" data-en="Placeholder · to be replaced">占位图 · 待替换</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 关于我 ===================== -->
+<section id="about">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow" data-en="01 · About me">01 · 关于我</p>
+      <h2 data-en="A little about who I am">先简单介绍一下我自己</h2>
+    </div>
+    <p class="note reveal" data-en="All text on this page is placeholder copy, waiting for Zhang San to supply her real details.">说明：本页文字为占位内容，等张三本人提供真实信息后替换。</p>
+
+    <div class="grid-2 reveal">
+      <div class="card">
+        <h3 data-en="Introduction">个人介绍</h3>
+        <p data-en="I'd like to write down my own story here: where I come from, the roads I've taken, and what matters most to me right now.">我在这里写下自己的故事：从哪里来，走过哪些路，现在最在意的是什么。</p>
+        <p data-en="And what I'm curious about, what I want to try next, and what kind of person I hope to become.">以及我在好奇什么、接下来想试什么、希望成为一个什么样的人。</p>
+      </div>
+      <div class="card">
+        <h3 data-en="Currently">此刻的我</h3>
+        <p data-en="Placeholder: what I'm doing now, which city I live in, and what fills most of my day.">占位内容：现在在做的事、所在的城市、日常里占据最多时间的那几件事。</p>
+        <p class="muted" data-en="Waiting for the real version.">等待替换为真实版本。</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:22px">
+      <!-- 人生经历 -->
+      <div class="card reveal">
+        <h3 data-en="Life journey">人生经历</h3>
+        <div class="tl">
+          <div class="tl-item">
+            <p class="tl-when" data-en="20XX · early years">20XX 年 · 早年时光</p>
+            <h3 data-en="Growing up">成长的起点</h3>
+            <p data-en="Placeholder: where I grew up and the people and things that shaped me.">占位：成长的地方，以及那些塑造了我的人和事。</p>
+          </div>
+          <div class="tl-item">
+            <p class="tl-when" data-en="20XX · school">20XX 年 · 求学</p>
+            <h3 data-en="Study years">求学阶段</h3>
+            <p data-en="Placeholder: what I studied and the years that opened my eyes.">占位：学过什么、哪一段经历让我打开眼界。</p>
+          </div>
+          <div class="tl-item">
+            <p class="tl-when" data-en="20XX · career">20XX 年 · 入行</p>
+            <h3 data-en="Entering the working world">走进职场</h3>
+            <p data-en="Placeholder: my first roles and what I learned from them.">占位：第一份工作、以及从中得到的东西。</p>
+          </div>
+          <div class="tl-item">
+            <p class="tl-when" data-en="Now">现在</p>
+            <h3 data-en="A turning point">一个新的转折</h3>
+            <p data-en="Placeholder: the change I'm going through now and the direction I'm heading.">占位：正在经历的转变，和想去的方向。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 工作经验 + 兴趣 -->
+      <div class="reveal">
+        <div class="card">
+          <h3 data-en="Work experience">工作经验</h3>
+          <p data-en="Position (to be filled) · Company (to be filled) · 20XX–20XX">岗位名称（待填写） · 单位（待填写） · 20XX–20XX</p>
+          <p data-en="What I was responsible for, and the one or two results I'm most proud of.">负责的事，以及最拿得出手的一两件成果。</p>
+          <p class="muted" style="margin-bottom:0" data-en="More roles can be added below.">可以按同样格式继续往下添加。</p>
+        </div>
+        <div class="card" style="margin-top:22px">
+          <h3 data-en="Interests (examples, replaceable)">兴趣爱好（示例，可替换）</h3>
+          <div class="chips">
+            <span class="chip" data-en="Reading">阅读</span>
+            <span class="chip" data-en="Travel">旅行</span>
+            <span class="chip" data-en="Handcraft">手作</span>
+            <span class="chip" data-en="Photography">摄影</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AI 探索 ===================== -->
+<section id="ai" style="background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0))">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow" data-en="02 · AI journey">02 · AI 探索</p>
+      <h2 data-en="Learning AI, and using it for real">一边学习，一边把它用起来</h2>
+      <p class="lead" style="margin-top:12px" data-en="This page keeps a record of what I've learned, what I've tried, and what I think—including the parts that didn't work.">这里记录我学过的东西、做过的小实验，以及过程中的想法，包括那些没做成的部分。</p>
+    </div>
+    <p class="note reveal" data-en="Dates and details below are placeholders, to be filled in with the real timeline.">以下时间与细节为占位，等真实时间线确认后补上。</p>
+
+    <div class="grid-2 reveal">
+      <div class="card">
+        <h3 data-en="Learning path">学习历程</h3>
+        <div class="tl">
+          <div class="tl-item">
+            <p class="tl-when" data-en="20XX · first contact">20XX 年 · 初次接触</p>
+            <h3 data-en="The first try">第一次上手</h3>
+            <p data-en="Placeholder: the first AI tool I used and what surprised me.">占位：第一次用上的 AI 工具，以及当时最惊讶的地方。</p>
+          </div>
+          <div class="tl-item">
+            <p class="tl-when" data-en="20XX · systematic practice">20XX 年 · 系统练习</p>
+            <h3 data-en="From curiosity to habit">从好奇到习惯</h3>
+            <p data-en="Placeholder: how I turned scattered attempts into a steady practice.">占位：怎么把零散的尝试，变成每天都能坚持的练习。</p>
+          </div>
+          <div class="tl-item">
+            <p class="tl-when" data-en="Now · building">现在 · 动手做</p>
+            <h3 data-en="Making something real">做点真东西</h3>
+            <p data-en="Placeholder: the small projects I'm building with AI right now.">占位：眼下正在用 AI 做的小项目。</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H19v14H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M8 9h7M8 13h5"/></svg></div>
+          <h3 data-en="What I'm learning">在学什么</h3>
+          <p data-en="Placeholder: writing, image and video, and how to use them to get work done faster.">占位：写作、图像与视频，以及怎么用它们把活干得更快。</p>
+        </div>
+        <div class="card" style="margin-top:20px">
+          <div class="icon rose" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4.2"/></svg></div>
+          <h3 data-en="How I use it">怎么用</h3>
+          <p data-en="Placeholder: hand the repetitive work to AI, and keep the judgement for myself.">占位：把重复的活交给 AI，判断和取舍自己留着。</p>
+        </div>
+        <div class="card" style="margin-top:20px">
+          <div class="icon violet" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19V9l7-5 7 5v10"/><path d="M9 19v-6h6v6"/></svg></div>
+          <h3 data-en="What I want to build">想做什么</h3>
+          <p data-en="Placeholder: something genuinely useful to other people, built with AI.">占位：用 AI 做一件对别人真的有用的事。</p>
+        </div>
+      </div>
+    </div>
+
+    <blockquote class="quote reveal" style="margin-top:26px" data-en="“AI doesn't replace anyone—it gives ordinary people one more pair of hands.”">“AI 不是替代谁，而是让普通人多出一双手。”</blockquote>
+  </div>
+</section>
+
+<!-- ===================== 合作交流 ===================== -->
+<section id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow" data-en="03 · Work together">03 · 合作交流</p>
+      <h2 data-en="Things we could do together">未来可以一起做的事</h2>
+      <p class="lead" style="margin-top:12px" data-en="If you're also using AI to get things done, or you're looking for someone to make an idea actually happen, let's talk. The directions below are a starting point—all open to discussion.">如果你也在用 AI 做事，或者正在找一个能把想法落地的人，欢迎聊聊。下面是几个可能的方向，都可以按需调整。</p>
+    </div>
+
+    <div class="grid-3 reveal">
+      <div class="card">
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17l4-4 3 3 6-6 3 3"/><path d="M4 20h16"/></svg></div>
+        <h3 data-en="AI adoption advice">AI 应用落地</h3>
+        <p data-en="For individuals and small teams who want to start using AI: pick the right tools, set up a simple workflow.">适合想把 AI 用进日常工作的个人和小团队：挑工具、搭流程。</p>
+      </div>
+      <div class="card">
+        <div class="icon rose" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M8 11l4 4 4-4"/><path d="M5 20h14"/></svg></div>
+        <h3 data-en="Training & sharing">培训与分享</h3>
+        <p data-en="A hands-on session or a talk for your team, in plain language, no jargon.">给团队做一场实操课或一次分享，说人话，不堆术语。</p>
+      </div>
+      <div class="card">
+        <div class="icon leaf" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19l7-7 3 3 4-4"/><circle cx="18" cy="6" r="2"/></svg></div>
+        <h3 data-en="Content & brand">内容与品牌</h3>
+        <p data-en="Help with writing, visuals and short videos that make your work easier to understand.">文字、图片、短视频：把你的东西讲清楚、让人愿意看。</p>
+      </div>
+      <div class="card">
+        <div class="icon violet" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><circle cx="16" cy="15" r="3"/><path d="M11.4 11.4l2.2 2.2"/></svg></div>
+        <h3 data-en="Projects & business">项目与商业合作</h3>
+        <p data-en="If a project needs a person who can both think it through and get it done, I'd like to hear about it.">需要既能把事想清楚、也能把事做完的人，可以聊聊具体项目。</p>
+      </div>
+      <div class="card">
+        <div class="icon sun" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 16l5-5 4 4 7-7"/><path d="M20 8v4h-4"/></svg></div>
+        <h3 data-en="Learning together">一起学习</h3>
+        <p data-en="Study partners welcome: we pick one small thing each week and actually finish it.">欢迎一起学：每周定一件小事，真的把它做完。</p>
+      </div>
+      <div class="card">
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.2 5.6.7-4.1 3.9 1 5.6L12 15.7 7.1 18.4l1-5.6L4 8.9l5.6-.7z"/></svg></div>
+        <h3 data-en="Something else">其他可能</h3>
+        <p data-en="If none of the above fits but you still want to say hello, that's more than welcome too.">如果都不太合适，但你还是想打个招呼，那也非常欢迎。</p>
+      </div>
+    </div>
+    <p class="note" style="margin-top:24px" data-en="Specific services and pricing are confirmed case by case in conversation.">具体服务内容与报价，以双方沟通确认为准。</p>
+  </div>
+</section>
+
+<!-- ===================== 联系我 ===================== -->
+<section id="contact" style="background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.6))">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow" data-en="04 · Contact">04 · 联系我</p>
+      <h2 data-en="Say hello">留个话，我们聊聊</h2>
+      <p class="lead" style="margin-top:12px" data-en="Email is the most reliable way to reach me. You can also add me on WeChat, or use the form below.">邮件是最稳妥的方式；也可以加微信，或者直接用下面的表单留言。</p>
+    </div>
+    <p class="note reveal" data-en="WeChat ID and email below are placeholders—swap in the real ones.">微信与邮箱均为占位，替换成真实的即可。</p>
+
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="info-list">
+          <div class="info-row">
+            <div class="icon" style="margin:0" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6.5h16v11H4z"/><path d="M4 7l8 6 8-6"/></svg></div>
+            <div>
+              <p class="k" data-en="EMAIL">电子邮箱</p>
+              <p class="v"><a href="mailto:hello@zhangsan.example" style="text-decoration:none">hello@zhangsan.example</a></p>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="icon leaf" style="margin:0" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11c0-3.9 3.6-7 8-7s8 3.1 8 7-3.6 7-8 7c-1 0-2-.1-2.9-.4L5 19l.9-3.3C4.7 14.4 4 12.8 4 11z"/></svg></div>
+            <div>
+              <p class="k" data-en="WECHAT">微信</p>
+              <p class="v" data-en="zhangsan_wechat">zhangsan_wechat</p>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="icon violet" style="margin:0" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
+            <div>
+              <p class="k" data-en="RESPONSE TIME">回复时间</p>
+              <p class="v" data-en="Usually within 1–2 working days">一般 1–2 个工作日内</p>
+            </div>
+          </div>
+        </div>
+        <div class="qr">
+          <div class="qr-box" data-en="WeChat QR placeholder">微信二维码<br>占位</div>
+          <div class="muted" data-en="Send a QR image and it can be placed here.">把微信二维码图片放上来，这里就会显示，方便对方直接扫码。</div>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <h3 data-en="Send a message">留言给我</h3>
+        <p class="muted" style="margin-bottom:18px" data-en="Fill this in and your email app will open with the message ready to send.">填好以后，会自动打开你的邮件 App，内容已经写好，确认发送即可。</p>
+        <form id="contactForm" novalidate>
+          <div class="field">
+            <label for="name" data-en="Your name">你的称呼</label>
+            <input id="name" name="name" type="text" placeholder="例如：李女士" data-en-ph="e.g. Ms. Li" required>
+          </div>
+          <div class="field">
+            <label for="reach" data-en="WeChat or email">微信或邮箱</label>
+            <input id="reach" name="reach" type="text" placeholder="方便回复的联系方式" data-en-ph="How I can reach you" required>
+          </div>
+          <div class="field">
+            <label for="msg" data-en="What would you like to talk about">想聊的事情</label>
+            <textarea id="msg" name="msg" placeholder="简单说一下你的想法或需求" data-en-ph="A few words about your idea or needs" required></textarea>
+          </div>
+          <button type="submit" data-en="Send">发送</button>
+          <p class="form-hint" id="formHint" data-en="Nothing is stored on a server—this is a purely static page.">页面不会保存任何信息，纯静态实现，不经过服务器。</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===================== 页脚 ===================== -->
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© <span id="year">2026</span> <span data-en="Zhang San. All rights reserved.">张三 · 保留所有权利</span></span>
+    <span data-en="Demo version · copy and photos are placeholders">演示版本 · 文字与照片为占位内容</span>
+  </div>
+</footer>
+
+<script>
+/* ===== 1. 年份 ===== */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ===== 2. 手机菜单 ===== */
+var menuBtn = document.getElementById('menuBtn');
+var nav = document.getElementById('nav');
+menuBtn.addEventListener('click', function () {
+  var open = nav.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  menuBtn.textContent = open ? '✕' : '☰';
+});
+nav.querySelectorAll('a').forEach(function (a) {
+  a.addEventListener('click', function () {
+    nav.classList.remove('open');
+    menuBtn.textContent = '☰';
+    menuBtn.setAttribute('aria-expanded', 'false');
+  });
+});
+
+/* ===== 3. 当前区块高亮 ===== */
+var navLinks = Array.prototype.slice.call(nav.querySelectorAll('a'));
+var sections = navLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+if ('IntersectionObserver' in window) {
+  var navObs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        navLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id); });
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach(function (s) { navObs.observe(s); });
+
+  /* ===== 4. 滚动入场 ===== */
+  var revObs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); revObs.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(function (el) { revObs.observe(el); });
+} else {
+  document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+}
+
+/* ===== 5. 中英文切换（英文文案写在每个元素的 data-en 上） ===== */
+var zhCache = new Map();
+document.querySelectorAll('[data-en]').forEach(function (el) { zhCache.set(el, el.textContent); });
+document.querySelectorAll('[data-en-ph]').forEach(function (el) { zhCache.set(el, el.getAttribute('placeholder') || ''); });
+
+var langBtn = document.getElementById('langBtn');
+var lang = 'zh';
+
+function applyLang(next) {
+  lang = next;
+  document.documentElement.lang = next === 'en' ? 'en' : 'zh-CN';
+  document.querySelectorAll('[data-en]').forEach(function (el) {
+    el.textContent = next === 'en' ? el.getAttribute('data-en') : zhCache.get(el);
+  });
+  document.querySelectorAll('[data-en-ph]').forEach(function (el) {
+    el.setAttribute('placeholder', next === 'en' ? el.getAttribute('data-en-ph') : zhCache.get(el));
+  });
+  langBtn.textContent = next === 'en' ? '中' : 'EN';
+  document.title = next === 'en'
+    ? 'Zhang San · Personal Site'
+    : '张三 · 个人主页｜AI 探索与合作交流';
+  try { localStorage.setItem('lang', next); } catch (e) {}
+}
+
+langBtn.addEventListener('click', function () {
+  applyLang(lang === 'en' ? 'zh' : 'en');
+});
+
+var urlLang = new URLSearchParams(location.search).get('lang');
+var savedLang = null;
+try { savedLang = localStorage.getItem('lang'); } catch (e) {}
+if (urlLang === 'en' || (urlLang !== 'zh' && savedLang === 'en')) { applyLang('en'); }
+
+/* ===== 6. 联系表单：用 mailto 发出，不经过任何服务器 ===== */
+document.getElementById('contactForm').addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  var name = document.getElementById('name').value.trim();
+  var reach = document.getElementById('reach').value.trim();
+  var msg = document.getElementById('msg').value.trim();
+  var hint = document.getElementById('formHint');
+  if (!name || !reach || !msg) {
+    hint.textContent = lang === 'en' ? 'Please fill in all three fields.' : '请把三项都填好，再点发送。';
+    hint.style.color = '#E91E63';
+    return;
+  }
+  var subject = encodeURIComponent('【来自个人主页】' + name + ' 的留言');
+  var body = encodeURIComponent('称呼：' + name + '\n联系方式：' + reach + '\n\n想聊的事：\n' + msg);
+  window.location.href = 'mailto:hello@zhangsan.example?subject=' + subject + '&body=' + body;
+  hint.style.color = '';
+  hint.textContent = lang === 'en'
+    ? 'Your email app should open now. If nothing happens, please email hello@zhangsan.example directly.'
+    : '已为你打开邮件 App；如果没有反应，可以直接发邮件到 hello@zhangsan.example。';
+});
+</script>
+</body>
+</html>

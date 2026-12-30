@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zhangsan.69-62-108-115.sslip.io/sitemap.xml
